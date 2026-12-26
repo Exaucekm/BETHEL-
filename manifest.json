@@ -1,0 +1,13 @@
+
+{
+  "name": "BETHEL - Quiz biblique",
+  "short_name": "BETHEL",
+  "description": "Apprends davantage sur la Bible.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121525",
+  "theme_color": "#121525"
+}
