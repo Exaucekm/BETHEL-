@@ -284,4 +284,13 @@ function end(){clearInterval(tm);const N=st.qs.length,k=st.l+"-"+st.s+"-"+st.k,p
   (document.getElementById("cr")||{}).onclick=()=>(CHL.d?duelRank(CHL):chalRank(CHL));document.getElementById("h").onclick=()=>st.l==12?compet():CHL?amis():level(st.l);
 }
 home();
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
+</body>
+</html>
