@@ -292,5 +292,88 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<style>
+#bethel-install-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+  background: #121525;
+  color: white;
+  padding: 15px 16px calc(15px + env(safe-area-inset-bottom));
+  box-shadow: 0 -3px 15px #0004;
+  font-family: Arial, sans-serif;
+}
+#bethel-install-bar p {
+  margin: 5px 0 12px;
+  font-size: 13px;
+  color: #ddd;
+}
+#bethel-install-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px;
+  background: #e6bd55;
+  color: #121525;
+  font-size: 15px;
+  font-weight: bold;
+}
+</style>
+
+<div id="bethel-install-bar" style="display:none">
+  <strong>📖 Installer BETHEL gratuitement</strong>
+  <p>Retrouve tes quiz bibliques directement sur ton écran d'accueil !</p>
+  <button id="bethel-install-btn">
+    ⬇ INSTALLER BETHEL
+  </button>
+</div>
+
+<script>
+(() => {
+  const bar = document.getElementById("bethel-install-bar");
+  const btn = document.getElementById("bethel-install-btn");
+
+  let installPrompt = null;
+
+  const installed =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    navigator.standalone === true;
+
+  if (installed) return;
+
+  bar.style.display = "block";
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+  });
+
+  btn.addEventListener("click", async () => {
+    if (installPrompt) {
+      installPrompt.prompt();
+      const result = await installPrompt.userChoice;
+      if (result.outcome === "accepted") {
+        bar.style.display = "none";
+      }
+      installPrompt = null;
+      return;
+    }
+
+    const isIOS =
+      /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" &&
+       navigator.maxTouchPoints > 1);
+
+    if (isIOS) {
+      alert("Pour installer BETHEL :\n\n1. Appuie sur Partager dans Safari.\n2. Choisis Sur l'écran d'accueil.\n3. Appuie sur Ajouter.");
+    } else {
+      alert("Pour installer BETHEL, ouvre le menu de ton navigateur et cherche Ajouter à l'écran d'accueil ou Installer l'application.");
+    }
+  });
+
+})();
+</script>
 </body>
 </html>
