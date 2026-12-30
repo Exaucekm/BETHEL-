@@ -347,6 +347,11 @@ if ("serviceWorker" in navigator) {
 
   bar.style.display = "block";
 
+  document.getElementById("app").addEventListener("click", function(e) {
+  if (e.target.closest("button")) {
+    bar.style.display = "none";
+  }
+});
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     installPrompt = event;
